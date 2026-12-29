@@ -1,4 +1,4 @@
-import { colors } from '@/theme/colors';
+﻿import { colors } from '@/theme/colors';
 import { useState, useMemo, useCallback } from 'react';
 
 import type { CompositeScreenProps } from '@react-navigation/native';
@@ -457,12 +457,12 @@ container: {
 title: {
   fontSize: 28,
   fontWeight: 'bold',
-  color: '#0D9488',
+  color: colors.primary,
 },
 
 subtitle: {
   fontSize: 15,
-  color: '#115E59',
+  color: colors.textSecondary,
   marginTop: 4,
 },
 
@@ -496,8 +496,8 @@ chip: {
 },
 
 activeChip: {
-  backgroundColor: colors.primaryDark,
-  borderColor: colors.primaryDark,
+  backgroundColor: colors.accent,
+  borderColor: colors.accent,
 },
 chipText: {
   fontSize: 13,
@@ -506,19 +506,19 @@ chipText: {
 },
 
   activeChipText: {
-    color: '#FFFFFF',
+    color: colors.primaryDark,
   },
 
   favoriteChip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    borderColor: '#FECACA',
+    borderColor: colors.accent,
   },
 
   activeFavoriteChip: {
-    backgroundColor: '#DC2626',
-    borderColor: '#DC2626',
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
 
   filterSummary: {
@@ -548,7 +548,7 @@ chipText: {
   },
 
   refreshError: {
-    color: '#DC2626',
+    color: colors.error,
     fontSize: 13,
     marginTop: 12,
   },

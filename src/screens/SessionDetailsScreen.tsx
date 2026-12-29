@@ -1,4 +1,4 @@
-
+﻿
 import { useLayoutEffect, useState } from 'react';
 import { colors } from '@/theme/colors';
 
@@ -442,7 +442,7 @@ export default function SessionDetailsScreen({
         <View
           style={[
             styles.avatar,
-            { backgroundColor: session.color },
+            { backgroundColor: colors.primaryDark },
           ]}
         >
           <Text style={styles.avatarText}>
@@ -512,7 +512,7 @@ export default function SessionDetailsScreen({
           }
           accessibilityRole="button"
         >
-          <Text style={styles.buttonText}>
+          <Text style={[styles.buttonText, { color: colors.primaryDark }]}>
             Book Session
           </Text>
         </Pressable>
@@ -603,6 +603,8 @@ const styles = StyleSheet.create({
   },
 
   card: {
+    borderTopWidth: 4,
+    borderTopColor: colors.accent,
     backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 20,
@@ -618,7 +620,7 @@ const styles = StyleSheet.create({
   },
 
   avatarText: {
-    color: colors.white,
+    color: colors.accent,
     fontSize: 28,
     fontWeight: 'bold',
   },
@@ -682,7 +684,7 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: colors.primaryDark,
+    backgroundColor: colors.accent,
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
@@ -708,7 +710,7 @@ const styles = StyleSheet.create({
   },
 
   reminderButton: {
-    backgroundColor: colors.primaryDark,
+    backgroundColor: colors.accent,
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
@@ -753,10 +755,11 @@ const styles = StyleSheet.create({
   },
 
   retryButton: {
-    backgroundColor: colors.primaryDark,
+    backgroundColor: colors.accent,
     paddingHorizontal: 28,
     paddingVertical: 12,
     borderRadius: 10,
     marginTop: 20,
   },
 });
+

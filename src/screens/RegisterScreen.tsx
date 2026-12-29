@@ -1,4 +1,4 @@
-import { colors } from '@/theme/colors';
+﻿import { colors } from '@/theme/colors';
 import { useState } from 'react';
 
 import {
@@ -129,7 +129,7 @@ export default function RegisterScreen({
             <Ionicons
               name="school"
               size={36}
-              color="#FFFFFF"
+              color={colors.primaryDark}
             />
           </View>
 
@@ -169,7 +169,7 @@ export default function RegisterScreen({
               errors.email && styles.invalidInput,
             ]}
             placeholder="Enter your email"
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor={colors.textSecondary}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
@@ -199,7 +199,7 @@ export default function RegisterScreen({
             <TextInput
               style={styles.passwordInput}
               placeholder="At least 6 characters"
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor={colors.textSecondary}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
@@ -251,7 +251,7 @@ export default function RegisterScreen({
                 styles.invalidInput,
             ]}
             placeholder="Re-enter your password"
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor={colors.textSecondary}
             value={confirmPassword}
             onChangeText={setConfirmPassword}
             secureTextEntry={!showPassword}
@@ -281,7 +281,7 @@ export default function RegisterScreen({
             {loading ? (
               <ActivityIndicator
                 size="small"
-                color="#FFFFFF"
+                color={colors.primaryDark}
               />
             ) : (
               <Text style={styles.buttonText}>
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 20,
-    backgroundColor: colors.primaryDark,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
@@ -354,6 +354,8 @@ const styles = StyleSheet.create({
   },
 
   card: {
+    borderTopWidth: 4,
+    borderTopColor: colors.accent,
    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 24,
@@ -375,7 +377,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#0F172A',
+    color: colors.text,
     marginTop: 16,
     marginBottom: 8,
   },
@@ -388,7 +390,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 13,
     fontSize: 15,
-    color: '#0F172A',
+    color: colors.text,
   },
 
   passwordContainer: {
@@ -413,12 +415,12 @@ const styles = StyleSheet.create({
   },
 
   invalidInput: {
-    borderColor: '#DC2626',
+    borderColor: colors.error,
   },
 
   fieldError: {
     fontSize: 12,
-    color: '#DC2626',
+    color: colors.error,
     marginTop: 6,
   },
 
@@ -430,13 +432,13 @@ const styles = StyleSheet.create({
   },
 
   errorText: {
-    color: '#DC2626',
+    color: colors.error,
     fontSize: 13,
     lineHeight: 20,
   },
 
   button: {
-    backgroundColor: colors.primaryDark,
+    backgroundColor: colors.accent,
     borderRadius: 10,
     padding: 16,
     alignItems: 'center',
@@ -444,7 +446,7 @@ const styles = StyleSheet.create({
   },
 
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.primaryDark,
     fontSize: 16,
     fontWeight: 'bold',
   },

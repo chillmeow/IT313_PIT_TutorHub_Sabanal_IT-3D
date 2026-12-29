@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { colors } from '@/theme/colors';
 
 import {
@@ -332,7 +332,7 @@ export default function BookSessionScreen({
               <View style={styles.loadingRow}>
                 <ActivityIndicator
                   size="small"
-                  color={colors.white}
+                  color={colors.primaryDark}
 
                 />
 
@@ -387,11 +387,13 @@ const styles = StyleSheet.create({
 title: {
   fontSize: 26,
   fontWeight: 'bold',
-  color: '#115E59',
+  color: colors.primary,
   marginBottom: 20,
 },
 
   sessionCard: {
+    borderTopWidth: 4,
+    borderTopColor: colors.accent,
    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 20,
@@ -400,7 +402,7 @@ title: {
 
   label: {
     fontSize: 14,
-    color: '#64748B',
+    color: colors.textSecondary,
     marginBottom: 8,
   },
 
@@ -453,7 +455,9 @@ title: {
   },
 
   formCard: {
-    backgroundColor: '#FFFFFF',
+    borderTopWidth: 4,
+    borderTopColor: colors.accent,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 20,
   },
@@ -461,19 +465,19 @@ title: {
 formTitle: {
   fontSize: 20,
   fontWeight: 'bold',
-  color: '#115E59',
+  color: colors.primary,
   marginBottom: 20,
 },
 
   button: {
-    backgroundColor: colors.primaryDark,
+    backgroundColor: colors.accent,
     padding: 16,
     borderRadius: 12,
     alignItems: 'center',
   },
 
   buttonText: {
-   color: colors.white,
+   color: colors.primaryDark,
     fontSize: 16,
     fontWeight: 'bold',
   },
@@ -500,7 +504,7 @@ formTitle: {
   },
 
   cancelText: {
-    color: '#64748B',
+    color: colors.textSecondary,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -509,19 +513,19 @@ formTitle: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.background,
     padding: 24,
   },
 
   errorTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#0F172A',
+    color: colors.text,
     textAlign: 'center',
   },
 
   retryButton: {
-    backgroundColor: '#0F172A',
+    backgroundColor: colors.accent,
     paddingHorizontal: 28,
     paddingVertical: 12,
     borderRadius: 10,

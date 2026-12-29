@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { colors } from '@/theme/colors';
 
 import {
@@ -158,7 +158,7 @@ export default function ProfileScreen() {
             <Ionicons
               name="person"
               size={48}
-             color={colors.white}
+             color={colors.accent}
             />
           )}
         </View>
@@ -221,7 +221,7 @@ export default function ProfileScreen() {
           <View style={styles.photoLoading}>
             <ActivityIndicator
               size="small"
-              color="#0F172A"
+              color={colors.primaryDark}
             />
 
             <Text style={styles.loadingText}>
@@ -334,6 +334,8 @@ const styles = StyleSheet.create({
   },
 
   card: {
+    borderTopWidth: 4,
+    borderTopColor: colors.accent,
     backgroundColor: colors.surface,
    borderRadius: 24,
     padding: 24,
@@ -341,6 +343,8 @@ const styles = StyleSheet.create({
   },
 
   avatar: {
+    borderWidth: 3,
+    borderColor: colors.accent,
     width: 96,
     height: 96,
     borderRadius: 48,
@@ -378,9 +382,9 @@ const styles = StyleSheet.create({
 
   photoButton: {
     flex: 1,
-   backgroundColor: colors.background,
+   backgroundColor: colors.primaryLight,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.accent,
     borderRadius: 12,
     paddingVertical: 12,
     paddingHorizontal: 6,
@@ -444,14 +448,14 @@ const styles = StyleSheet.create({
 
   label: {
     fontSize: 13,
-    color: '#64748B',
+    color: colors.textSecondary,
     marginBottom: 4,
   },
 
   value: {
     fontSize: 16,
     fontWeight: '500',
-    color: '#0F172A',
+    color: colors.text,
   },
 
   logoutButton: {

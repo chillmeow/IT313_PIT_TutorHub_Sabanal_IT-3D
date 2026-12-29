@@ -1,4 +1,4 @@
-import { colors } from '@/theme/colors';
+﻿import { colors } from '@/theme/colors';
 import { useState } from 'react';
 
 import {
@@ -104,7 +104,7 @@ export default function LoginScreen({
             <Ionicons
               name="school"
               size={36}
-              color="#FFFFFF"
+              color={colors.primaryDark}
             />
           </View>
 
@@ -144,7 +144,7 @@ export default function LoginScreen({
               errors.email && styles.invalidInput,
             ]}
             placeholder="Enter your email"
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor={colors.textSecondary}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
@@ -174,7 +174,7 @@ export default function LoginScreen({
             <TextInput
               style={styles.passwordInput}
               placeholder="Enter your password"
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor={colors.textSecondary}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
@@ -228,7 +228,7 @@ export default function LoginScreen({
             {loading ? (
               <ActivityIndicator
                 size="small"
-                color="#FFFFFF"
+                color={colors.primaryDark}
               />
             ) : (
               <Text style={styles.buttonText}>
@@ -282,7 +282,7 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 24,
-    backgroundColor: colors.primaryDark,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
@@ -301,6 +301,8 @@ const styles = StyleSheet.create({
   },
 
   card: {
+    borderTopWidth: 4,
+    borderTopColor: colors.accent,
     backgroundColor: colors.surface,
     borderRadius: 24,
     padding: 24,
@@ -360,12 +362,12 @@ passwordInput: {
   },
 
   invalidInput: {
-    borderColor: '#DC2626',
+    borderColor: colors.error,
   },
 
   fieldError: {
     fontSize: 12,
-    color: '#DC2626',
+    color: colors.error,
     marginTop: 6,
   },
 
@@ -377,13 +379,13 @@ passwordInput: {
   },
 
   errorText: {
-    color: '#DC2626',
+    color: colors.error,
     fontSize: 13,
     lineHeight: 20,
   },
 
   button: {
-    backgroundColor: colors.primaryDark,
+    backgroundColor: colors.accent,
     borderRadius: 10,
     padding: 16,
     alignItems: 'center',
@@ -391,7 +393,7 @@ passwordInput: {
   },
 
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.primaryDark,
     fontSize: 16,
     fontWeight: 'bold',
   },

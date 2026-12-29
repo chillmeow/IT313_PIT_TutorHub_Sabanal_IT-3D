@@ -1,32 +1,30 @@
-import { colors } from '@/theme/colors';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { colors } from "@/theme/colors";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
-import { Ionicons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
+import { Ionicons } from "@expo/vector-icons";
+import { StatusBar } from "expo-status-bar";
 
 import type {
   RootStackParamList,
   BottomTabParamList,
-} from '@/navigation/types';
+} from "@/navigation/types";
 
-import { useAuth } from '@/context/AuthContext';
-import { useBookings } from '@/hooks/useBookings';
+import { useAuth } from "@/context/AuthContext";
+import { useBookings } from "@/hooks/useBookings";
 
-import AuthStack from '@/navigation/AuthStack';
+import AuthStack from "@/navigation/AuthStack";
 
-import SplashScreen from '@/screens/SplashScreen';
-import SessionsScreen from '@/screens/SessionsScreen';
-import SessionDetailsScreen from '@/screens/SessionDetailsScreen';
-import MyBookingsScreen from '@/screens/MyBookingsScreen';
-import ProfileScreen from '@/screens/ProfileScreen';
-import BookSessionScreen from '@/screens/BookSessionScreen';
+import SplashScreen from "@/screens/SplashScreen";
+import SessionsScreen from "@/screens/SessionsScreen";
+import SessionDetailsScreen from "@/screens/SessionDetailsScreen";
+import MyBookingsScreen from "@/screens/MyBookingsScreen";
+import ProfileScreen from "@/screens/ProfileScreen";
+import BookSessionScreen from "@/screens/BookSessionScreen";
 
-const Stack =
-  createNativeStackNavigator<RootStackParamList>();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
-const Tab =
-  createBottomTabNavigator<BottomTabParamList>();
+const Tab = createBottomTabNavigator<BottomTabParamList>();
 
 function MainTabs() {
   const { bookings } = useBookings();
@@ -38,21 +36,25 @@ function MainTabs() {
       initialRouteName="Sessions"
       screenOptions={{
         headerStyle: {
-          backgroundColor: colors.primaryDark,
+          backgroundColor: colors.primary,
         },
-        headerTintColor: colors.white,
+        headerTintColor: colors.accent,
         headerTitleStyle: {
-          fontWeight: 'bold',
+          fontWeight: "bold",
         },
-       tabBarActiveTintColor: colors.primaryDark,
-        tabBarInactiveTintColor: colors.textSecondary,
+
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.white,
+
         tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
+          backgroundColor: colors.primary,
+          borderTopColor: colors.accent,
+          borderTopWidth: 2,
         },
+
         tabBarLabelStyle: {
           fontSize: 12,
-          fontWeight: '600',
+          fontWeight: "600",
         },
       }}
     >
@@ -60,14 +62,11 @@ function MainTabs() {
         name="Sessions"
         component={SessionsScreen}
         options={{
-          title: 'Sessions',
+          title: "Sessions",
+
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={
-                focused
-                  ? 'book'
-                  : 'book-outline'
-              }
+              name={focused ? "book" : "book-outline"}
               size={size}
               color={color}
             />
@@ -79,27 +78,20 @@ function MainTabs() {
         name="MyBookings"
         component={MyBookingsScreen}
         options={{
-          title: 'My Bookings',
+          title: "My Bookings",
 
-          tabBarBadge:
-            bookingCount > 0
-              ? bookingCount
-              : undefined,
+          tabBarBadge: bookingCount > 0 ? bookingCount : undefined,
 
           tabBarBadgeStyle: {
-            backgroundColor: colors.error,
-            color: colors.white,
+            backgroundColor: colors.accent,
+            color: colors.primaryDark,
             fontSize: 11,
-            fontWeight: 'bold',
+            fontWeight: "bold",
           },
 
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={
-                focused
-                  ? 'calendar'
-                  : 'calendar-outline'
-              }
+              name={focused ? "calendar" : "calendar-outline"}
               size={size}
               color={color}
             />
@@ -111,14 +103,11 @@ function MainTabs() {
         name="Profile"
         component={ProfileScreen}
         options={{
-          title: 'Profile',
+          title: "Profile",
+
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              name={
-                focused
-                  ? 'person'
-                  : 'person-outline'
-              }
+              name={focused ? "person" : "person-outline"}
               size={size}
               color={color}
             />
@@ -154,12 +143,15 @@ export default function RootNavigator() {
         initialRouteName="MainTabs"
         screenOptions={{
           headerStyle: {
-           backgroundColor: colors.primaryDark,
+            backgroundColor: colors.primary,
           },
-          headerTintColor: colors.white,
+
+          headerTintColor: colors.accent,
+
           headerTitleStyle: {
-            fontWeight: 'bold',
+            fontWeight: "bold",
           },
+
           contentStyle: {
             backgroundColor: colors.background,
           },
@@ -177,7 +169,7 @@ export default function RootNavigator() {
           name="SessionDetails"
           component={SessionDetailsScreen}
           options={{
-            title: 'Session Details',
+            title: "Session Details",
           }}
         />
 
@@ -185,8 +177,8 @@ export default function RootNavigator() {
           name="BookSession"
           component={BookSessionScreen}
           options={{
-            title: 'Book Session',
-            presentation: 'modal',
+            title: "Book Session",
+            presentation: "modal",
           }}
         />
       </Stack.Navigator>

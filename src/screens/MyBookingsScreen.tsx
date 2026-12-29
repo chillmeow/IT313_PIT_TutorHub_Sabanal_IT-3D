@@ -1,4 +1,4 @@
-
+﻿
 import { colors } from '@/theme/colors';
 
 import {
@@ -104,14 +104,14 @@ export default function MyBookingsScreen() {
               styles.sessionIcon,
               {
                 backgroundColor:
-                  session?.color ?? colors.primaryDark,
+                  colors.primaryDark,
               },
             ]}
           >
             <Ionicons
               name="book-outline"
               size={24}
-              color={colors.white}
+              color={colors.accent}
             />
           </View>
 
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     width: 96,
     height: 96,
     borderRadius: 48,
-    backgroundColor: colors.border,
+    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 20,
@@ -349,6 +349,8 @@ const styles = StyleSheet.create({
   },
 
   bookingCard: {
+    borderLeftWidth: 4,
+    borderLeftColor: colors.accent,
     backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 18,
@@ -426,7 +428,7 @@ const styles = StyleSheet.create({
   },
 
   topicContainer: {
-    backgroundColor: colors.background,
+    backgroundColor: colors.primaryLight,
     borderRadius: 12,
     padding: 14,
     marginTop: 4,
@@ -479,3 +481,4 @@ const styles = StyleSheet.create({
     color: colors.primaryDark,
   },
 });
+

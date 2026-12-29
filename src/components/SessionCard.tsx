@@ -1,3 +1,4 @@
+﻿import { colors } from '@/theme/colors';
 import { memo } from 'react';
 
 import {
@@ -42,7 +43,7 @@ function SessionCard({
         <View
           style={[
             styles.circle,
-            { backgroundColor: session.color },
+            { backgroundColor: colors.primaryDark },
           ]}
         >
           <Text style={styles.initial}>
@@ -111,7 +112,7 @@ function SessionCard({
           <Ionicons
             name={favorite ? 'heart' : 'heart-outline'}
             size={24}
-            color={favorite ? '#DC2626' : '#94A3B8'}
+            color={favorite ? colors.accent : colors.textSecondary}
           />
         </Pressable>
       )}
@@ -121,9 +122,11 @@ function SessionCard({
 
 const styles = StyleSheet.create({
   card: {
+    borderLeftWidth: 4,
+    borderLeftColor: colors.accent,
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     padding: 16,
     borderRadius: 12,
     marginBottom: 12,
@@ -131,7 +134,7 @@ const styles = StyleSheet.create({
 
     ...Platform.select({
       ios: {
-        shadowColor: '#000000',
+        shadowColor: colors.primaryDark,
         shadowOffset: {
           width: 0,
           height: 2,
@@ -166,7 +169,7 @@ const styles = StyleSheet.create({
   },
 
   initial: {
-    color: '#FFFFFF',
+    color: colors.accent,
     fontSize: 22,
     fontWeight: 'bold',
   },
@@ -186,24 +189,24 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 17,
     fontWeight: 'bold',
-    color: '#0F172A',
+    color: colors.text,
   },
 
   category: {
     fontSize: 13,
-    color: '#64748B',
+    color: colors.textSecondary,
     marginTop: 4,
   },
 
   schedule: {
     fontSize: 13,
-    color: '#64748B',
+    color: colors.textSecondary,
     marginTop: 4,
   },
 
   description: {
     fontSize: 14,
-    color: '#475569',
+    color: colors.textSecondary,
     marginTop: 8,
     lineHeight: 20,
   },
