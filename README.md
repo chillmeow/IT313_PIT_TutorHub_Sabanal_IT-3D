@@ -1,4 +1,4 @@
-# TutorHub – USTP Villanueva Campus
+# TutorHub
 
 ![TutorHub Logo](assets/icon.png)
 
@@ -6,7 +6,7 @@
 
 - **Name:** Hernand T. Sabanal
 - **Course:** IT313 – Mobile Programming
-- **Campus:** USTP Villanueva Campus
+- **Block/Section:** 3D
 - **Project:** TutorHub
 - **Version:** 1.0.0
 
